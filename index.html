@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karina 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg: #000;
+      --tab-bg: #f9f9f9;
+      --f-color: #ba9872;
+      --s-color: #967b5c;
+      --t-color: #a38564;
+      --fo-color: #f9f9f9;
+      --fi-color: #e2e2e2;
+    }
+
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: linear-gradient(to top right, #000000, #4b2c54, #000);
+      font-size: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      position: absolute;
+      top: 5%;
+      color: #ff69b4;
+      font-family: "Sofia", cursive;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4;
+      animation: brillo 2s infinite alternate;
+      text-align: center;
+    }
+
+    @keyframes brillo {
+      from { text-shadow: 0 0 5px #fff; }
+      to { text-shadow: 0 0 25px #ff69b4; }
+    }
+
+    /* Corazones flotando */
+    .heart {
+      position: absolute;
+      color: #ffb6c1;
+      font-size: 1.5rem;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .envelop {
+      width: 15rem;
+      height: 10rem;
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: auto;
+    }
+
+    @media (min-width: 400px) and (max-width: 600px) {
+      .envelop {
+        width: 20rem;
+        height: 15rem;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .envelop {
+        width: 25rem;
+        height: 20rem;
+      }
+    }
+
+    @media (min-width: 600px) and (min-height: 600px) {
+      .envelop {
+        bottom: 20%;
+      }
+    }
+
+    .envelop__front-paper {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.7rem;
+      border: 0.35rem solid var(--s-color);
+      background-color: var(--f-color);
+      clip-path: polygon(100% 0%, 50% 70%, 0% 0%, 0% 100%, 100% 100%);
+      z-index: 300;
+    }
+
+    .envelop__back-paper {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.7rem;
+      background-color: var(--s-color);
+      clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 0% 90%);
+      z-index: 100;
+    }
+
+    .envelop__up-paper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.7rem;
+      background-color: var(--s-color);
+      z-index: 400;
+      clip-path: polygon(0% 0%, 100% 0%, 50% 81%);
+    }
+
+    .envelop__sticker {
+      width: 100%;
+      height: 20%;
+      position: absolute;
+      margin: auto;
+      top: 30%;
+      left: 0;
+      right: 0;
+      z-index: 400;
+      background-image: url("https://www.freepnglogos.com/uploads/heart-png/emoji-heart-33.png");
+      background-color: var(--fo-color);
+      border: 0.3rem solid var(--fi-color);
+      background-size: 2rem;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .envelop__false-sticker {
+      width: 20%;
+      height: 20%;
+      position: absolute;
+      margin: auto;
+      top: 30%;
+      left: 80%;
+      right: 0;
+      z-index: 300;
+      background-image: url("https://www.freepnglogos.com/uploads/heart-png/emoji-heart-33.png");
+      background-color: var(--fo-color);
+      border: 0.3rem solid var(--fi-color);
+      background-size: 2rem;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .envelop__content {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      bottom: 0;
+      left: 0;
+      z-index: 200;
+    }
+
+    .love-notes {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .note {
+      width: 95%;
+      height: 30%;
+      background-color: var(--tab-bg);
+      position: absolute;
+      overflow: hidden;
+      transition: height 0.5s, opacity 0.25s;
+      box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .note:nth-child(1) { bottom: 60%; }
+    .note:nth-child(2) { bottom: 40%; }
+    .note:nth-child(3) { bottom: 20%; }
+
+    .note:hover {
+      cursor: pointer;
+      height: 45%;
+    }
+
+    .note__text {
+      font-family: "Sofia", cursive;
+      padding: 1rem;
+      color: #000;
+    }
+
+    .note__text p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    @media (min-width: 300px) and (max-width: 600px) {
+      .note__text p { font-size: 1.025rem; }
+    }
+
+    @media (min-width: 600px) {
+      .note__text p { font-size: 1.15rem; }
+    }
+
+    .scissors {
+      cursor: url("https://i.postimg.cc/GtLCdKxR/sisors.png"), pointer;
+    }
+
+    .scissors:active {
+      cursor: url("https://i.postimg.cc/GtXQ7WPZ/pngwing-com.png"), pointer;
+    }
+
+    .cursor {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="scissors">
+  <h1>Para ti, mi hermosa Karina 💖</h1>
+
+  <!-- Corazones flotando -->
+  <div class="heart" style="left:10%; animation-delay:0s;">💗</div>
+  <div class="heart" style="left:30%; animation-delay:1s;">💖</div>
+  <div class="heart" style="left:50%; animation-delay:2s;">💞</div>
+  <div class="heart" style="left:70%; animation-delay:3s;">💘</div>
+  <div class="heart" style="left:85%; animation-delay:4s;">💓</div>
+
+  <!-- Música romántica -->
+  <audio autoplay loop>
+    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="envelop">
+    <div class="envelop__front-paper"></div>
+    <div class="envelop__back-paper"></div>
+    <div class="envelop__up-paper js-up-paper"></div>
+    <div class="envelop__sticker js-sticker"></div>
+    <div class="envelop__false-sticker"></div>
+    <div class="envelop__content js-envelop-content">
+      <div class="love-notes">
+        <div class="note js-note">
+          <div class="note__text">
+            <p>Hola mi princesa, cada vez que miro tu carita mi corazón se llena de paz. Tu sonrisa ilumina mis días y tu forma de ser tan dulce hace que todo valga la pena. Eres mi refugio, mi calma y la razón de cada uno de mis sonrisas 💖</p>
+          </div>
+        </div>
+        <div class="note js-note">
+          <div class="note__text">
+            <p>Me encanta cómo brillas sin intentarlo, cómo haces que todo a tu alrededor se sienta más bonito. Tienes una luz única que me enamora más cada día ✨</p>
+          </div>
+        </div>
+        <div class="note js-note">
+          <div class="note__text">
+            <p>Solo puedo decir que eres maravillosa y te mereces todo el mundo y mucho más 💕</p>
+            <p> ❤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mobile_media_query = window.matchMedia("(max-width: 400px)");
+    const tablet_media_query = window.matchMedia("(min-width: 400px) and (max-width: 600px)");
+    const notes = document.querySelectorAll(".js-note");
+
+    function recize_notes() {
+      notes.forEach(note => {
+        if (note.classList.contains("active")) {
+          note.classList.remove("active");
+          gsap.set(note, { height: "30%", clearProps: "all" });
+        }
+      });
+    }
+
+    function notes_ready() {
+      gsap.to(".js-envelop-content", { height: "110%", duration: 0.5 });
+      notes.forEach((note, i) => {
+        note.addEventListener("click", () => {
+          if (note.classList.contains("active")) {
+            note.classList.remove("active");
+            gsap.set(note, { height: "30%", clearProps: "all" });
+          } else {
+            notes.forEach(n => {
+              n.classList.remove("active");
+              gsap.set(n, { height: "30%", clearProps: "all" });
+            });
+            note.classList.add("active");
+
+            let h;
+            if (mobile_media_query.matches) h = 125 + 40 * i + "%";
+            else if (tablet_media_query.matches) h = 80 + 21 * i + "%";
+            else h = 70 + 20 * i + "%";
+
+            gsap.set(note, { height: h });
+          }
+        });
+      });
+    }
+
+    function set_up_paper() {
+      const arr = [0, 0, 100, 0, 50, 61];
+      gsap.set(".js-up-paper", {
+        bottom: "97%",
+        rotation: 180,
+        zIndex: 200,
+        clipPath: `polygon(${arr[0]}% ${arr[1]}%, ${arr[2]}% ${arr[3]}%, ${arr[4]}% ${arr[5]}%)`,
+        onComplete: notes_ready
+      });
+    }
+
+    function envelop_transition() {
+      gsap.to(".js-up-paper", {
+        bottom: "1%",
+        duration: 0.25,
+        onComplete: set_up_paper
+      });
+      document.querySelector(".js-up-paper").removeEventListener("click", envelop_transition);
+      document.querySelector(".js-up-paper").classList.remove("cursor");
+    }
+
+    function sticker() {
+      gsap.set(".js-sticker", { width: "20%", left: "-80%" });
+      document.body.classList.remove("scissors");
+      document.querySelector(".js-sticker").removeEventListener("click", sticker);
+      document.querySelector(".js-up-paper").addEventListener("click", envelop_transition);
+      document.querySelector(".js-up-paper").classList.add("cursor");
+    }
+
+    document.querySelector(".js-sticker").addEventListener("click", sticker);
+    window.onresize = recize_notes;
+  </script>
+</body>
+</html>
